@@ -1,0 +1,5 @@
+(sym_lib_table
+  (lib (name "SBC-rescue")(type "Legacy")(uri "${KIPRJMOD}/SBC-rescue.lib")(options "")(descr ""))
+  (lib (name "00N8VEM")(type "Legacy")(uri "${KIPRJMOD}/00N8VEM.lib")(options "")(descr ""))
+  (lib (name "6x0x-6U-cache")(type "Legacy")(uri "${KIPRJMOD}/6x0x-6U-cache.lib")(options "")(descr ""))
+)

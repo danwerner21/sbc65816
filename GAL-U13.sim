@@ -1,0 +1,42 @@
+%SIGNAL
+PIN   2 =  a0 
+PIN   3 =  a1 
+PIN   4 =  a2 
+PIN   5 =  a3 
+PIN   6 =  a4 
+PIN   7 =  a5 
+PIN   8 =  a6 
+PIN   9 =  a7 
+PIN  17 = !board_io 
+PIN  18 = !cs_rtc 
+PIN  19 = !cs_uart 
+PIN   1 = !io 
+%END
+
+%FIELD
+%END
+
+%EQUATION
+board =>
+    !a3 & !a4 & !a5 & !a6 & !a7 & io
+
+board_io =>
+    !a3 & !a4 & !a5 & !a6 & !a7 & !io
+
+cs_rtc =>
+    a0 & a1 & a2 & !a3 & !a4 & !a5 & !a6 & !a7 & !io
+
+cs_rtc_b =>
+    a0 & a1 & a2
+
+cs_uart =>
+    !a2 & !a3 & !a4 & !a5 & !a6 & !a7 & !io
+  # !a1 & !a3 & !a4 & !a5 & !a6 & !a7 & !io
+  # !a0 & !a3 & !a4 & !a5 & !a6 & !a7 & !io
+
+cs_uart_b =>
+    !a2
+  # !a1
+  # !a0
+
+%END

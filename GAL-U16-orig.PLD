@@ -1,0 +1,35 @@
+Name     GAL-U16 ;
+PartNo   00 ;
+Date     8/20/2017 ;
+Revision 01 ;
+Designer Dan Werner ;
+Company  None ;
+Assembly None ;
+Location  ;
+Device   g20v8a ;
+
+PIN [2..11] = [a10..19] ; /* Upper 9 address*/ 
+PIN   1   = a21         ; /*                */ 
+PIN   13  = a22         ; /*                                 */ 
+PIN   14  = a20         ; /*                                 */ 
+PIN   23  = a23         ; /*                                 */ 
+PIN   21  = a8          ; /*                                 */ 
+PIN   22  = a9          ; /*                                 */ 
+
+PIN   15  = !cs_rom     ; /*                                 */ 
+PIN   16  = !cs_ram     ; /*                                 */ 
+PIN   17  = !io         ; /*                                 */ 
+PIN   18  = !fbus       ; /*                                 */ 
+
+FIELD address = [a23..8] ; 
+FIELD decodes = [cs_rom, cs_ram, io] ; 
+ 
+fbus =  !(cs_rom # cs_ram # io) ;
+
+TABLE address => decodes { 
+[000000..007FFF] => 'b'010;
+[008000..0080FF] => 'b'001; 
+[009000..00FFFF] => 'b'100;  
+[018000..08FFFF] => 'b'010; 
+}
+

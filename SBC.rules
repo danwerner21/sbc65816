@@ -1,0 +1,142 @@
+
+(rules PCB SBC
+  (snap_angle 
+    fortyfive_degree
+  )
+  (autoroute_settings
+    (fanout off)
+    (autoroute on)
+    (postroute on)
+    (vias on)
+    (via_costs 50)
+    (plane_via_costs 5)
+    (start_ripup_costs 100)
+    (start_pass_no 173810)
+    (layer_rule Component
+      (active on)
+      (preferred_direction horizontal)
+      (preferred_direction_trace_costs 1.0)
+      (against_preferred_direction_trace_costs 2.6)
+    )
+    (layer_rule Copper
+      (active on)
+      (preferred_direction vertical)
+      (preferred_direction_trace_costs 1.0)
+      (against_preferred_direction_trace_costs 1.6)
+    )
+  )
+  (rule
+    (width 177.8)
+    (clear 178.0)
+    (clear 0.0 (type smd_to_turn_gap))
+    (clear 44.6 (type smd_smd))
+  )
+  (padstack "Via[0-1]_889:584.2_um"
+    (shape
+      (circle Component 889.0 0.0 0.0)
+    )
+    (shape
+      (circle Copper 889.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (padstack "Via[0-1]_1143:812.8_um"
+    (shape
+      (circle Component 1143.0 0.0 0.0)
+    )
+    (shape
+      (circle Copper 1143.0 0.0 0.0)
+    )
+    (attach off)
+  )
+  (via 
+    "Via[0-1]_889:584.2_um" "Via[0-1]_889:584.2_um" default
+  )
+  (via 
+    "Via[0-1]_1143:812.8_um" "Via[0-1]_1143:812.8_um" default
+  )
+  (via 
+    "Via[0-1]_889:584.2_um-kicad_default" "Via[0-1]_889:584.2_um" "kicad_default"
+  )
+  (via 
+    "Via[0-1]_1143:812.8_um-kicad_default" "Via[0-1]_1143:812.8_um" "kicad_default"
+  )
+  (via 
+    "Via[0-1]_889:584.2_um-Power" "Via[0-1]_889:584.2_um" Power
+  )
+  (via 
+    "Via[0-1]_1143:812.8_um-Power" "Via[0-1]_1143:812.8_um" Power
+  )
+  (via_rule
+    default "Via[0-1]_889:584.2_um"
+  )
+  (via_rule
+    "kicad_default" "Via[0-1]_889:584.2_um-kicad_default"
+  )
+  (via_rule
+    Power "Via[0-1]_1143:812.8_um-Power"
+  )
+  (class default
+    (clearance_class default)
+    (via_rule default)
+    (rule
+      (width 177.8)
+    )
+    (circuit 
+      (use_layer Component Copper)
+    )
+  )
+  (class "kicad_default"
+    //INT //NMI /A13 /A14 /A15 /A7 "/CLK_CPU" //VP
+    /VPA /AD1 /VBAT1 "Net-(C3-Pad1)" "Net-(C12-Pad1)" "Net-(C12-Pad2)" "Net-(C13-Pad1)" "Net-(C13-Pad2)"
+    "Net-(C22-Pad1)" "Net-(C26-Pad2)" "Net-(D2-Pad2)" "Net-(JP1-Pad2)" "/B_BAT" "Net-(K1-Pad2)" "/DSR_TTL" "Net-(K2-Pad2)"
+    "/CTS_TTL" "/DTR_TTL" "Net-(K3-Pad2)" "/RTS_TTL" "Net-(K4-Pad2)" /DSR "Net-(K5-Pad2)" /CTS
+    /DTR "Net-(K6-Pad2)" /RTS "/B_/INT" "/B_/RESOUT" "/B_/RESET" "//RESET_IN" "/CLK_UART"
+    /RX /TX /EMU "/B_/WAIT" "/B_/NMI" /RW "Net-(U1-Pad9)" "//RTC_RD"
+    /D6 "/RTC_DQ" /D0 "/BUF_Q5" "/BUF_Q7" //WR "//CS_RTC" "//RTC_WR"
+    //RD //WAIT /A12 //ML /AD7 /AD6 /AD5 /A0
+    /AD4 /A1 /AD3 /A2 /AD2 /A3 /A4 /AD0
+    /A5 /A6 /A8 /A9 /A10 /VDA /A11 //RESET
+    /A16 /A20 /A17 /A21 /A18 /A22 /A19 /A23
+    /D7 /D5 /D4 /D3 /D2 /D1 /RESET "/BUF_Q6"
+    "/BUF_Q4" "Net-(U9-Pad2)" "Net-(U9-Pad3)" "Net-(U10-Pad15)" "/SIN_TTL" "/SOUT_TTL" "//CS_UART" //IO
+    //BUSAK "/B_A23" "/B_A22" "/B_A21" "/B_A20" "/B_A19" "/B_A18" "/B_A17"
+    "/B_A16" "/B_A11" "/B_A14" "/B_A2" "/B_A3" "/B_A1" "/B_A8" "/B_A7"
+    "/B_A0" "/B_A9" "/B_A15" "/B_A12" "/B_A13" "/B_A6" "/B_A5" "/B_A4"
+    "/B_A10" "/B_/MREQ" "/B_/IORQ" "/B_/WR" "/B_/RD" "/B_D2" "/B_D0" "/B_D1"
+    "/B_D5" "/B_D7" "/B_D6" "/B_D3" "/B_D4" "/B_/M1" "/B_/BUSAK" "/B_/HALT"
+    "/B_CLK_CPU" "Net-(U5-Pad11)" "//CS_ROM" "//BOARD_IO" "//CS_RAM" //BUS //M1 "/DATA_DIR"
+    //IORQ //MREQ "/L_EMU" "Net-(U1-Pad3)" "Net-(U3-Pad10)" "/B_/IEI" "/LED_ANODE" "Net-(U1-Pad5)"
+    "/UART_INT" "//L_EMU" "/SZ_ROM" "/SMALL-~ROM32" "Net-(K7-Pad2)" //ABORT "/BUS_ENB" "Net-(J1-Pad1)"
+    "Net-(J1-Pad2)" "Net-(J1-Pad3)" "Net-(J1-Pad12)" "Net-(J1-Pad13)" "Net-(J2-Pad1)" "Net-(J2-Pad2)" "Net-(J2-Pad3)" "Net-(J2-Pad12)"
+    "Net-(J2-Pad13)" "Net-(P1-Pad1)" /DCD /RI "Net-(P5-Pad10)" "Net-(U1-Pad10)" "Net-(U1-Pad11)" "Net-(U1-Pad12)"
+    "Net-(U1-Pad13)" "Net-(U2-Pad11)" "Net-(U2-Pad12)" "Net-(U2-Pad13)" /MX "Net-(U8-Pad5)" "Net-(U10-Pad23)" "Net-(U10-Pad24)"
+    "Net-(U10-Pad29)" "Net-(U10-Pad31)" "Net-(U10-Pad34)" "Net-(U10-Pad17)" "Net-(U10-Pad38)" "Net-(U10-Pad39)" "Net-(U13-Pad11)" "Net-(U13-Pad12)"
+    "Net-(U13-Pad13)" "Net-(U13-Pad14)" "Net-(U13-Pad15)" "Net-(U13-Pad16)" "Net-(U16-Pad19)" "Net-(U17-Pad11)" "Net-(U17-Pad9)" "Net-(U20-Pad11)"
+    "Net-(U20-Pad5)" "Net-(U20-Pad15)" "Net-(U20-Pad9)" "/B_/BUSRQ" "Net-(U25-PadA12)" "Net-(U25-PadA13)" "Net-(U25-PadA15)" "Net-(U25-PadA16)"
+    "Net-(U25-PadA17)" "Net-(U25-PadA19)" "Net-(U25-PadA21)" "Net-(U25-PadA25)" "Net-(U25-PadA26)" "/B_/RFSH" "Net-(U25-PadB2)" "Net-(U25-PadB3)"
+    "Net-(U25-PadB4)" "Net-(U25-PadB5)" "/B_D8" "/B_D9" "/B_D10" "/B_D11" "/B_D12" "/B_D13"
+    "/B_D14" "/B_D15" "/B_IRQ7" "/B_IRQ6" "/B_IRQ5" "/B_IRQ4" "/B_IRQ3" "/B_IRQ2"
+    "/B_IRQ1" "/B_IRQ0" "/B_IOWR" "Net-(U25-PadB23)" "/B_IORC" "/B_MRDC" "Net-(U25-PadB26)" "/B_MWRC"
+    "/B_DS0" "/B_DS1" "/B_OFF" "/B_LOCK" "Net-(U25-PadC15)"
+    (clearance_class "kicad_default")
+    (via_rule kicad_default)
+    (rule
+      (width 177.8)
+    )
+    (circuit 
+      (use_layer Component Copper)
+    )
+  )
+  (class Power
+    GND VCC
+    (clearance_class Power)
+    (via_rule Power)
+    (rule
+      (width 711.2)
+    )
+    (circuit 
+      (use_layer Component Copper)
+    )
+  )
+)

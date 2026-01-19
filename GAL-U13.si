@@ -1,0 +1,15 @@
+Name     GAL-U13;
+PartNo   00;
+Date     8/20/2017;
+Revision 01;
+Designer Dan Werner;
+Company  a;
+Assembly None;
+Location ;
+
+
+ORDER: a0, a1, a2, a3, a4, a5, a6, a7, !cs_rtc, !cs_uart, !io; 
+
+
+VECTORS:
+00010000**0

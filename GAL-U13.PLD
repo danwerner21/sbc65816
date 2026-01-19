@@ -1,0 +1,41 @@
+Name     GAL-U13 ;
+PartNo   00 ;
+Date     8/20/2017 ;
+Revision 02 ;
+Designer Dan Werner ;
+Company  a ;
+Assembly None ;
+Location  ;
+Device   g16v8a ;
+
+PIN [2..9] = [a0..7] ; /*  lower 8 address*/ 
+PIN   1   = !io         ; /*                */ 
+
+PIN   19  = !cs_uart    ; /*                                 */ 
+PIN   18  = !cs_rtc     ; /*                                 */
+PIN   17  = !board_io   ; 
+
+/******
+FIELD address = [a7..0] ; 
+FIELD decodes = [cs_uartb, cs_rtcb] ; 
+
+
+cs_uart = cs_uartb & io ;
+cs_rtc = cs_rtcb & io ;
+board_io = cs_uartb # cs_rtcb	;
+
+TABLE address => decodes { 
+[00..06] => 'b'10;
+07 => 'b'01;
+}
+*****/
+
+board		=	!a7 & !a6 & !a5 & !a4 & !a3	 & io	;
+cs_rtc_b	=	a2 & a1 & a0		;	/*  address 7 */
+cs_uart_b	=	!cs_rtc_b		;	/* address 0..6 */
+
+board_io	=	board			;
+cs_rtc		=	board & cs_rtc_b	;
+cs_uart	=	board & cs_uart_b	;
+
+

@@ -1,0 +1,42 @@
+Name     GAL-U12 ;
+PartNo   00 ;
+Date     8/19/2017 ;
+Revision 02 ;
+Designer Dan Werner ;
+Company  a ;
+Assembly None ;
+Location  ;
+Device   g16v8a ;
+
+PIN [1..9] = [a15..23] ; /* Upper 9 address*/ 
+PIN   11 =   a14       ; /*                */ 
+
+PIN   19  = bank0                 ; /*                                 */ 
+PIN   18  = bank1                 ; /*                                 */ 
+PIN   17  = r0                    ; /*                                 */ 
+PIN   16  = ra0                   ; /*                                 */ 
+PIN   15  = ra1                   ; /*                                 */ 
+PIN   14  = ra2                   ; /*                                 */ 
+
+FIELD address = [a23..15] ; 
+FIELD decodes = [ra2, ra1, ra0 ] ; 
+
+bank0   = !(!a16 & !a17 & !a18 & !a19 & !a20 & !a21 & !a22 & !a23)	; 
+bank1   = !( a16 & !a17 & !a18 & !a19 & !a20 & !a21 & !a22 & !a23)	;
+r0 = a15 ;
+ra0 = a16 ;
+ra1 = a17 ;
+ra2 = a18 ;
+
+/* **************************
+TABLE address => decodes { 
+[000000..01FFFF] => 'b'000; 
+[020000..02FFFF] => 'b'001; 
+[030000..03FFFF] => 'b'010; 
+[040000..04FFFF] => 'b'011; 
+[050000..05FFFF] => 'b'100; 
+[060000..06FFFF] => 'b'101; 
+[070000..07FFFF] => 'b'110; 
+[080000..08FFFF] => 'b'111; 
+}
+************************* */

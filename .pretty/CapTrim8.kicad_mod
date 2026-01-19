@@ -1,0 +1,11 @@
+(module CapTrim8 (layer F.Cu) (tedit 525DA62D)
+  (fp_text reference CapTrim8 (at 0 -3.175) (layer F.SilkS) hide
+    (effects (font (thickness 0.3048)))
+  )
+  (fp_text value VAL** (at 0 3.175) (layer F.SilkS) hide
+    (effects (font (thickness 0.3048)))
+  )
+  (pad 3 thru_hole rect (at 3.81 0) (size 2.286 3.048) (drill 2.032) (layers *.Cu *.Mask F.SilkS))
+  (pad 2 thru_hole rect (at -3.81 0) (size 2.286 3.048) (drill 2.032) (layers *.Cu *.Mask F.SilkS))
+  (pad 1 thru_hole rect (at 0 -5.715 90) (size 2.286 3.048) (drill 2.032) (layers *.Cu *.Mask F.SilkS))
+)
